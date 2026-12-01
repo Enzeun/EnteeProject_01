@@ -4080,7 +4080,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -3165942800488051908, guid: 7e984f512e89b60468e829489e8883e3, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 0a4d3aae2b26b4e14aecb823eb10eb85, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -4364,7 +4364,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -6640,7 +6640,7 @@ MonoBehaviour:
   _titleLabel: {fileID: 1306735757}
   _creditLabel: {fileID: 529250499}
   _audioSource: {fileID: 1543956987}
-  _lineClip: {fileID: 0}
+  _lineClip: {fileID: 8300000, guid: 909751d121b567040b68cdd4e71de1ae, type: 3}
   _line: Now it's your turn to hide.
   _lineColor: {r: 0.75, g: 0.05, b: 0.05, a: 1}
   _title: EnteeProject_01
@@ -7818,7 +7818,11 @@ MonoBehaviour:
   _creature: {fileID: 1896334202}
   _data: {fileID: 11400000, guid: 33d76c199c5362e4aac1562f09234eca, type: 2}
   _audioSource: {fileID: 378391839}
-  _clips: []
+  _clips:
+  - {fileID: 8300000, guid: d1a815b25b70cea49b94722c80072a4d, type: 3}
+  - {fileID: 8300000, guid: 5bdedab67b6c6454ab3a251baf50a15e, type: 3}
+  - {fileID: 8300000, guid: 91d6f887a7ff8a242ae759c90101ca31, type: 3}
+  - {fileID: 8300000, guid: a59ca8b03ffd16b488cbff435884dc08, type: 3}
 --- !u!114 &1896334201
 MonoBehaviour:
   m_ObjectHideFlags: 0
