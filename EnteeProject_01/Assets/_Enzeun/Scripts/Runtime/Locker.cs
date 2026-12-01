@@ -5,6 +5,7 @@ using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
 using UHFPS.Runtime;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Enzeun.Runtime
 {
@@ -38,13 +39,14 @@ namespace Enzeun.Runtime
         [Tooltip("불이 꺼지거나 재시작할 때 열린 사물함이 닫히기를 기다리는 최대 시간")]
         private float _closeTimeout = 3f;
 
-        [SerializeField, LabelText("열쇠 자리"), BoxGroup("설정")]
-        [Tooltip("열쇠 조각이 랜덤으로 놓일 위치. 문(회전)이 아니라 사물함 몸통 쪽 자식으로 둔다.")]
-        private Transform _keySlot;
+        [SerializeField, LabelText("쪽지 자리"), BoxGroup("설정")]
+        [Tooltip("쪽지가 랜덤으로 놓일 위치. 문(회전)이 아니라 사물함 몸통 쪽 자식으로 둔다.")]
+        [FormerlySerializedAs("_keySlot")]
+        private Transform _noteSlot;
 
         public IReadOnlyList<Locker> Neighbors => _neighbors;
         public bool IsSafeStart => _isSafeStart;
-        public Transform KeySlot => _keySlot;
+        public Transform NoteSlot => _noteSlot;
         #endregion
 
         #region State

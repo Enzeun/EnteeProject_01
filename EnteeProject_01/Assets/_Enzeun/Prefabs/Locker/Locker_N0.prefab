@@ -357,33 +357,69 @@ MonoBehaviour:
     flipMouse: 0
     flipAngle: 0
     showGizmos: 1
-    useLockedMotion: 0
+    useLockedMotion: 1
     lockedPattern:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
         value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        inSlope: 5.035566
+        outSlope: 5.035566
+        tangentMode: 34
         weightedMode: 0
         inWeight: 0
-        outWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.09929371
+        value: 0.5
+        inSlope: -0.065092325
+        outSlope: -0.065092325
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.29287642
+        value: -0.5
+        inSlope: -0.41298008
+        outSlope: -0.41298008
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5002597
+        value: 0.4
+        inSlope: 1.1472661
+        outSlope: 1.1472661
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.69436026
+        value: 0.0030143098
+        inSlope: -1.0275601
+        outSlope: -1.0275601
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       - serializedVersion: 3
         time: 1
         value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
+        inSlope: -0.009862296
+        outSlope: -0.009862296
+        tangentMode: 34
         weightedMode: 0
-        inWeight: 0
+        inWeight: 0.33333334
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    lockedMotionAmount: 0
-    lockedMotionTime: 0
+    lockedMotionAmount: 1
+    lockedMotionTime: 0.6
     dragSound:
       audioClip: {fileID: 0}
       volume: 0
@@ -525,16 +561,16 @@ MonoBehaviour:
     lockOnRotate: 0
     showGizmos: 1
   useSound1:
-    audioClip: {fileID: 8300000, guid: debe77de513022b40bef8ae736120b02, type: 3}
+    audioClip: {fileID: 8300000, guid: 858e6961faf30374381468828efa1081, type: 3}
     volume: 0.5
   useSound2:
-    audioClip: {fileID: 8300000, guid: 78fbfe8c3cad9c24b8f8c403a66c71df, type: 3}
+    audioClip: {fileID: 8300000, guid: 0dd8f914093e98547928c30502398bf8, type: 3}
     volume: 0.5
   lockedSound:
-    audioClip: {fileID: 0}
+    audioClip: {fileID: 8300000, guid: d1a815b25b70cea49b94722c80072a4d, type: 3}
     volume: 0
   unlockSound:
-    audioClip: {fileID: 0}
+    audioClip: {fileID: 8300000, guid: f828ceff7c2f48b44bb8119796e046b7, type: 3}
     volume: 0
   useEvent1:
     m_PersistentCalls:
@@ -626,11 +662,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.Locker
   _flow: {fileID: 0}
-  _neighbors:
-  - {fileID: 0}
+  _neighbors: []
   _isSafeStart: 0
   _closeTimeout: 3
-  _keySlot: {fileID: 5393851449563647510}
+  _noteSlot: {fileID: 5393851449563647510}
 --- !u!1 &2751935185266111610
 GameObject:
   m_ObjectHideFlags: 0
