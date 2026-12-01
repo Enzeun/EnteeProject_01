@@ -7,10 +7,10 @@ namespace Enzeun.Runtime
     /// <summary>
     /// 사물함 안의 열쇠 조각입니다.
     /// 기획: 조각을 집으면 RoomFlowManager 가 조각 수를 올리고 강제로 불을 끈다.
-    /// 조각 3개는 인벤토리에서 Combine 으로 열쇠 1개로 합친다 (조각 A·B·C → 반쪽 열쇠 → 열쇠).
-    /// 씬 설정: InteractableItem 은 InventoryItem 타입 + DisableType Deactivate. 조각마다 다른 아이템(A, B, C)을 지정한다.
-    /// 같은 아이템이면 한 칸에 쌓여서 서로 Combine 할 수 없다.
-    /// 이 컴포넌트는 "주웠다"는 순간만 RoomFlowManager 에 알린다. 인벤토리 정리는 RoomFlowManager 가 한다.
+    /// 조각은 판이 시작될 때마다 서로 다른 사물함에 랜덤으로 놓인다 (RoomFlowManager 가 PlaceAt 호출).
+    /// 인벤토리는 쓰지 않는다. 조각 3개를 모두 주우면 교실 문이 열린다 (ClassroomDoorUnlock).
+    /// 씬 설정: InteractableItem 은 GenericItem 타입 + DisableType Deactivate. GenericItem 은 인벤토리에 넣지 않고 OnTakeEvent 만 발생시킨다.
+    /// 이 컴포넌트는 "주웠다"는 순간만 RoomFlowManager 에 알린다.
     /// </summary>
     [RequireComponent(typeof(InteractableItem))]
     public class KeyPiece : MonoBehaviour
@@ -65,6 +65,16 @@ namespace Enzeun.Runtime
         {
             IsTaken = false;
             gameObject.SetActive(true);
+        }
+
+        /// <summary>
+        /// 재시작용. 사물함의 열쇠 자리로 옮깁니다. 크기는 그대로 둡니다.
+        /// </summary>
+        public void PlaceAt(Transform slot)
+        {
+            transform.SetParent(slot, false);
+            transform.localPosition = Vector3.zero;
+            transform.localRotation = Quaternion.identity;
         }
         #endregion
     }

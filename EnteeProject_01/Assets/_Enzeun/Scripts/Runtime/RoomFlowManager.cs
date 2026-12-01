@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Sirenix.OdinInspector;
@@ -14,8 +15,8 @@ namespace Enzeun.Runtime
     /// - 불이 꺼지면 열려 있던 사물함이 모두 닫히고, 어두운 동안에는 열 수 없다.
     /// - "그것"이 든 사물함을 열거나, 어둠 속에 제한 시간보다 오래 있으면: 점프스케어 → 칠판 앞에서 다시 시작.
     /// - 사망 횟수는 재시작해도 초기화하지 않는다. 칠판 문구와 획 수의 기준이다.
-    /// - 조각 3개를 인벤토리에서 열쇠로 합쳐 교실 문을 열면 탈출.
-    ///   문 잠금은 UHFPS 기본 기능(DynamicObject statusChange = InventoryItem, unlockItem = 열쇠)을 쓴다.
+    /// - 인벤토리는 쓰지 않는다. 조각 3개를 모두 주우면 교실 문이 열리고, 문을 열면 탈출.
+    ///   문 잠금 판정은 ClassroomDoorUnlock 이 이 클래스의 KeyPieceCount 를 보고 한다.
     /// UHFPS 연동: UHFPS 사망 처리(PlayerHealth)는 씬 리로드라 쓰지 않는다. 씬 안에서 가짜 사망과 재시작을 한다.
     /// 재시작 순서는 아래 ResetRoomAsync 에 명시적으로 쓴다. 순서가 중요해서 공통 인터페이스로 묶지 않는다.
     /// </summary>
@@ -36,6 +37,9 @@ namespace Enzeun.Runtime
 
         [SerializeField, Required, LabelText("열쇠 조각 전체"), BoxGroup("참조")]
         private KeyPiece[] _keyPieces;
+
+        [SerializeField, Required, LabelText("점프스케어"), BoxGroup("참조")]
+        private JumpscareView _jumpscare;
         #endregion
 
         #region Setting
@@ -45,13 +49,6 @@ namespace Enzeun.Runtime
         [SerializeField, LabelText("재시작 시선 (x: 좌우, y: 상하)"), BoxGroup("설정")]
         [Tooltip("UHFPS LookController 기준. x = 좌우 회전(yaw), y = 위아래(pitch).")]
         private Vector2 _respawnLook;
-
-        [SerializeField, LabelText("점프스케어 시간 (초)"), BoxGroup("설정"), MinValue(0.1f)]
-        private float _jumpscareSeconds = 1.5f;
-
-        [SerializeField, LabelText("재시작 때 인벤토리에서 지울 아이템"), BoxGroup("설정")]
-        [Tooltip("조각 A, B, C, 반쪽 열쇠, 열쇠. 조합 중간 결과물까지 전부 넣는다.")]
-        private ItemGuid[] _resetItems;
         #endregion
 
         #region State
@@ -75,6 +72,8 @@ namespace Enzeun.Runtime
 
         /// <summary> 사망 횟수가 늘 때 발생합니다. (이전, 다음) </summary>
         public event Action<int, int> OnDeathCountChanged;
+
+        private readonly List<Locker> _slotCandidates = new List<Locker>();
         #endregion
 
         #region Lifecycle
@@ -210,8 +209,8 @@ namespace Enzeun.Runtime
 
         private async UniTask PlayJumpscareAsync(CancellationToken token)
         {
-            // TODO: "그것" 모델과 사운드 표시. UHFPS JumpscareTrigger 는 1회용이라 쓰지 않는다.
-            await UniTask.Delay(TimeSpan.FromSeconds(_jumpscareSeconds), cancellationToken: token);
+            // 연출은 JumpscareView 가 담당합니다. 입력 잠금은 DieAsync 가 이미 걸어 둔 상태입니다.
+            await _jumpscare.PlayAsync(token);
         }
 
         private void IncreaseDeathCount()
@@ -255,9 +254,7 @@ namespace Enzeun.Runtime
 
             await UniTask.WhenAll(closeTasks);
 
-            // 3. 인벤토리에서 조각과 조합 결과물을 지우고, 조각을 사물함 안에 다시 둡니다.
-            RemoveResetItems();
-
+            // 3. 조각을 다시 켜고 사물함에 랜덤으로 둡니다.
             foreach (KeyPiece piece in _keyPieces)
             {
                 if (piece != null)
@@ -265,6 +262,8 @@ namespace Enzeun.Runtime
                     piece.ResetState();
                 }
             }
+
+            PlaceKeyPiecesRandomly();
 
             // 4. "그것"을 새 위치에서 시작합니다. (조명이 켜진 뒤라 멈춰 있다)
             _creature.ResetState();
@@ -285,33 +284,56 @@ namespace Enzeun.Runtime
         }
 
         /// <summary>
-        /// 재시작 대상 아이템을 인벤토리에서 모두 지웁니다.
-        /// UHFPS 에는 전체 비우기 API 가 없고, RemoveItem(guid) 는 한 칸씩 지우므로 없을 때까지 반복합니다.
+        /// 열쇠 조각을 서로 다른 사물함에 랜덤으로 놓습니다. 열쇠 자리가 없는 사물함은 제외합니다.
+        /// 기획: 판이 시작될 때마다(재시작 포함) 조각 위치가 바뀐다.
         /// </summary>
-        private void RemoveResetItems()
+        private void PlaceKeyPiecesRandomly()
         {
-            if (_resetItems == null || !Inventory.HasReference)
+            _slotCandidates.Clear();
+
+            foreach (Locker locker in _lockers)
             {
-                return;
-            }
-
-            Inventory inventory = Inventory.Instance;
-
-            foreach (ItemGuid item in _resetItems)
-            {
-                if (item == null)
+                if (locker != null && locker.KeySlot != null)
                 {
-                    continue;
-                }
-
-                bool removed = inventory.RemoveItem(item);
-
-                while (removed)
-                {
-                    removed = inventory.RemoveItem(item);
+                    _slotCandidates.Add(locker);
                 }
             }
+
+            // Fisher-Yates 셔플: 앞에서부터 조각 수만큼 쓰면 서로 다른 사물함이 고르게 뽑힙니다.
+            for (int i = _slotCandidates.Count - 1; i > 0; i--)
+            {
+                int j = UnityEngine.Random.Range(0, i + 1);
+                (_slotCandidates[i], _slotCandidates[j]) = (_slotCandidates[j], _slotCandidates[i]);
+            }
+
+            int count = Mathf.Min(_keyPieces.Length, _slotCandidates.Count);
+
+            if (count < _keyPieces.Length)
+            {
+                Debug.LogWarning($"[RoomFlowManager] : 열쇠 자리가 있는 사물함({_slotCandidates.Count}개)이 조각 수({_keyPieces.Length}개)보다 적습니다.");
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                if (_keyPieces[i] != null)
+                {
+                    _keyPieces[i].PlaceAt(_slotCandidates[i].KeySlot);
+                }
+            }
+
+#if UNITY_EDITOR
+            string placed = "";
+
+            for (int i = 0; i < count; i++)
+            {
+                // Locker 는 문(Door)에 붙어 있으므로 부모가 사물함 루트입니다.
+                placed += _slotCandidates[i].transform.parent.name + " ";
+            }
+
+            Debug.Log($"[RoomFlowManager] : 열쇠 조각 배치 → {placed}");
+#endif
         }
+
         #endregion
 
         #region Escape
