@@ -1,0 +1,88 @@
+# EnteeProject_01 인수인계 (Claude 세션용)
+
+> 새 세션은 이 파일 하나로 이어서 작업할 수 있게 정리했다. 기획의 기준은 `Docs/기획서.md`, 코드·씬의 기준은 이 파일.
+> 최종 정리: 2026-12-02
+
+## 한 줄 요약
+교실에 갇힌 플레이어가 **불을 끄고 소리로 "그것"의 위치를 듣고, 불을 켜고 사물함을 열어 쪽지 3장을 모아** 탈출하는 5~10분짜리 1인칭 공포게임. 스토리는 **숨바꼭질** (친구 하늘이 사물함에 숨었고, 술래였던 플레이어는 불을 끄고 집에 갔다). itch.io 출시 + 취업 포트폴리오용. 1편은 After the Ring (`D:\GIT\Project_HorrorGame_First`).
+
+## 경로와 환경
+| 항목 | 값 |
+| --- | --- |
+| 저장소 | `D:\GIT\EnteeProject_01` (Unity 프로젝트는 하위 `EnteeProject_01/`) |
+| Unity | 6000.3.6f1, URP |
+| 씬 | `Assets/Scenes/MainScene.unity` (유일한 게임 씬) |
+| 기획서 | `Docs/기획서.md` (규칙, 스토리 원문, 칠판 문구, UHFPS 연동 방침) |
+| 내 코드·에셋 | `Assets/_Enzeun/` (Scripts/Runtime, Scripts/SO, Data, Materials, Prefabs, Rendering, Art) |
+| 패키지 | UHFPS (ThunderWire), Odin Inspector, DOTween(Pro), Feel, UniTask(git UPM), Unity AI Assistant(MCP용) |
+
+## 코드 구조 (`Assets/_Enzeun/Scripts`, 네임스페이스 `Enzeun.Runtime` / `Enzeun.SO`)
+| 클래스 | 역할 |
+| --- | --- |
+| `RoomFlowManager` | **중심.** 쪽지 읽기, 사망(점프스케어 → 암전 → 리셋 → 밝아짐), 재시작 순서, 탈출. 쪽지 내용(`_noteTexts`, 읽는 순서대로), 쪽지 랜덤 배치 |
+| `RoomLightManager` | 조명 상태의 유일한 기준. 스위치(`SimpleSwitcher.OnSwitch`) → 상태 → `InteractableLight.SetLightState` |
+| `CreatureManager` | "그것"의 위치. 불이 꺼졌을 때만 `enabled`, 인접 사물함으로 이동, 어둠 제한 시간 초과 시 `OnDarkTimeout` |
+| `Locker` | 사물함 1개 (Door 오브젝트에 DynamicObject 와 같이 붙음). 열림 = 상호작용 순간, 닫힘 = `useEvent2`. 어두우면 `isInteractLocked`. `_noteSlot` |
+| `StoryNote` | 쪽지 1장. `IInteractStart` + `IInteractTitle`. 읽은 뒤 `MarkRead()` 로 꺼짐 |
+| `NoteView` | 쪽지 읽기 화면 (E 로 닫힘, 연 키를 뗀 뒤 다시 눌러야 닫힘) |
+| `ClueView` | 어둠 속 단서 소리 (랜덤 클립, 랜덤 간격, "그것" 위치에서 3D 재생) |
+| `BlackboardView` | 사망 횟수만큼 칠판 경고 줄·바를 정 획 표시 |
+| `InputLockManager` | **입력 잠금 요청자 집합.** 하나라도 남으면 잠금. `GameManager.FreezePlayer` 는 여기서만 호출 (1편 회고 과제 해결) |
+| `JumpscareView` / `ScreenFader` / `EndingView` | 점프스케어 이미지, 재시작 암전, 엔딩(암전 → 빨간 "Now it's your turn to hide." → 제목·크레딧 → 종료) |
+| `ClassroomDoorUnlock` | 출구 문 `IDynamicUnlock`. `NoteCount >= 3` 이면 열림 |
+| `CreatureData` (SO) | 단계별 이동 간격, 어둠 제한 시간, 소리 간격 |
+
+## 핵심 규칙 (확정, 바꾸지 말 것)
+- 불 켜짐 = "그것" 멈춤 + 사물함 열 수 있음. 불 꺼짐 = "그것" 이동 + 소리 단서 + 열린 사물함 전부 닫힘 + 열 수 없음.
+- 쪽지를 **닫는 순간** 강제 소등. 쪽지 내용은 줍는 오브젝트와 상관없이 **읽은 순서**로 나온다.
+- 쪽지 위치는 판마다(재시작 포함) 서로 다른 사물함에 랜덤. 스폰에 가장 가까운 `Locker_N0` 만 "첫 시작 위치 금지".
+- **사망 횟수는 재시작 리셋에서 제외** (칠판 문구와 획 수의 기준). 증가는 `IncreaseDeathCount` 한 곳.
+- UHFPS 사망 처리(PlayerHealth)는 씬 리로드라 쓰지 않는다. 가짜 사망 + 씬 내 재시작.
+- **인벤토리 없음.** Tab 무효 (`GameManager.InventoryEnabled = false`). 열쇠·조합 기능은 폐기됨 (DB 의 KeyA/B/C 등은 미사용 잔재).
+- 글씨의 주인은 끝까지 밝히지 않는다. 게임 내 문구는 영어 (기본 TMP 폰트에 한글 없음).
+
+## 씬 구성 (MainScene)
+- `GAMEMANAGER`, `HEROPLAYER`: UHFPS `Tools/UHFPS/Setup/Add HEROPLAYER` 로 추가 후 언팩. 옵션 메뉴 Controls 는 쓰는 8줄만 켜 둠 (`…/Panel_Controls/Viewport/Content` 의 행 비활성화, 코드 수정 아님).
+- `Classroom`: 회색 박스 교실(8×10×3m), 책상, 천장 조명 2, 스위치, 칠판(`BlackboardLines`, `Tally`), 사물함 6개(`Locker_N0.prefab` 인스턴스, 인접 순서 N0-N1-N2(이름 N3)-E0-E1-E2), 출구 문 `ExitDoor`.
+- `RoomSystems`: 매니저들 + `ClueAudio` + `RespawnPoint` + `KeyPieces`(이름만 남음, 안에 `Note_1~3`).
+- Overlay 캔버스 정렬: 게임 UI 0 < `NoteCanvas` 998 < `ScreenFaderCanvas` 999 < `JumpscareCanvas` 1000 < `EndingCanvas` 1001.
+
+## 렌더링 (레트로 PS1 풍)
+- UHFPS 원본 파이프라인은 그대로 두고 복제본 사용: `_Enzeun/Rendering/Entee URP.asset` + `Entee Renderer.asset`. **품질 단계 High 만** 복제본을 씀 (다른 단계는 아직 UHFPS 원본 → 빌드 전 확인 필요).
+- `RetroDither.shader` (풀스크린 패스): 정수 픽셀 크기(기본 3) 픽셀화 + 색 단계 + Bayer 디더. 수치는 `Mat_RetroDither`. 렌더 배율 1. 씬에 어두운 지수 안개.
+
+## UHFPS 를 직접 고친 곳 (`[ENZEUN` 주석으로 표시, UHFPS 업데이트 시 다시 적용)
+1. `Core/Game/GameManager.cs`: `InventoryEnabled` 필드 + `OnInventory` 첫 줄 가드.
+2. `Interact/VHS/VCRPlayer.cs`: 인코딩 깨진 심볼 4개를 `\u` 이스케이프로 복구.
+
+## UHFPS 사용 시 함정 (코드로 확인한 것)
+- `FreezePlayer` 는 bool 덮어쓰기(참조 카운트 없음). examine·인벤토리·일시정지가 각자 무조건 푼다 → 반드시 `InputLockManager` 경유.
+- `InteractableLight.SetLightState` 는 `OnLightOn/Off` 를 발생시키지 않는다.
+- `DynamicObject.useEvent1` 은 문이 2% 움직였을 때 발생. `SetCloseState` 는 움직이는 중 무시될 수 있음, `isInteractLocked` 는 막지 않음.
+- `JumpscareTrigger` 는 1회용(리셋 불가). `Singleton<T>` 는 전역 네임스페이스, 존재 확인은 `HasReference`.
+- `InputManager` 는 초기화 끝과 키 재설정 뒤 모든 입력을 다시 켠다 → 입력 액션을 밖에서 끄는 방식은 안 됨.
+- 옵션 볼륨은 `AudioListener.volume`(전체)만 조절. 믹서는 Feel 의 `MMSoundManagerAudioMixer`(Master/Music/Sfx/UI).
+- LookController 시선 `Vector2` 는 x = 좌우(yaw), y = 상하(pitch).
+
+## Unity MCP (Unity AI Assistant 패키지의 MCP 서버)
+- Claude Code 등록: `claude mcp add unity-mcp --scope user -- "%USERPROFILE%\.unity\relay\relay_win.exe" --mcp --project-path "D:\GIT\EnteeProject_01\EnteeProject_01"` → Unity `Project Settings > AI > Unity MCP Server` 에서 연결 승인, 필요한 도구 켜기(콘솔, RunCommand, 카메라 캡처).
+- `Unity_RunCommand` 제약: `System.Reflection` using/네임스페이스 금지, `HashSet` 불가(배열로), UniTask 미참조, UI `Image` 는 이름 충돌 → `using UIImage = UnityEngine.UI.Image;`.
+- **스크립트를 고치면 도메인 리로드 동안 연결이 끊긴다** (`Unity not detected`). `%LOCALAPPDATA%\Unity\Editor\Editor.log` 에서 `Domain Reload Profiling` → `connection.established` 를 기다린 뒤 재시도. 파일 두 개를 고치면 리로드가 두 번 날 수 있음.
+- 씬 수정 스크립트는 `EditorApplication.isPlaying` 이면 중단하고, 끝에 `EditorSceneManager.SaveScene`.
+- Overlay 캔버스는 카메라 캡처에 안 찍힘.
+
+## 현재 상태 (2026-12-02)
+사용자가 Play 로 확인한 것: Tab 무효, (쪽지로 바뀌기 전 열쇠 조각 버전의) 줍기 → 강제 소등 → 3개로 문 열림. 쪽지·읽기 화면·새 엔딩·재시작 암전은 **컴파일과 씬 연결만 확인, Play 로는 확인 안 됨.**
+
+## 남은 일 (우선순위 순)
+1. **소리 빈칸**: `RoomSystems > ClueView > 단서 소리` (0개, 핵심 루프에 필수), `Classroom/Blackboard` AudioSource 의 Clip(분필), `EndingView > 대사 소리`. `Ambience` 는 Loop 꺼져 있음.
+2. 한 판 통으로 플레이테스트 (쪽지 읽기 → 소등 → 3장 → 엔딩, 사망 → 칠판 줄 추가). 소리 방향 구분되는지, 쪽지가 어두운 사물함에서 보이는지.
+3. 누구나 겪는 깜짝 순간 1~2개 (예: 소등 직후 사물함 하나 쾅).
+4. 정식 제목 (후보: Don't Stop Counting / Seeker / Count to 100) → `EndingView > 제목`, 커버 이미지, itch.io 페이지(AI 사용 표기: 점프스케어 이미지는 PixelLab 생성).
+5. 빌드 전: Quality 의 PC 기본 단계 확인(복제 파이프라인), 빌드 설정에 MainScene.
+6. 검토 후보: 죽으면 쪽지를 처음부터 다시 읽는 지루함, 1편 `EyeBlinkController` 이식(미사용), 미사용 에셋 정리(Mat_Key, DB 의 Key 아이템).
+
+## 사용자와 작업할 때
+- 사용자 전역 규칙(코딩 스타일, 리뷰 체크리스트, 구조 변경은 장단점 비교 후 컨펌)은 `D:\GIT\claude-config\CLAUDE.md` 를 따른다.
+- 사물함 열림 방향(`flipOpenDirection`)과 프리팹 교체·참조 연결은 사용자가 직접 관리했다. 임의로 바꾸지 말 것.
+- 커밋 메시지는 `[Feat] 한국어 설명` 형식.
