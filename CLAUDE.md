@@ -21,7 +21,7 @@
 | --- | --- |
 | `RoomFlowManager` | **중심.** 쪽지 읽기, 사망(점프스케어 → 암전 → 리셋 → `재시작 전 암전 유지` 1초 → 밝아짐), 재시작 순서, 탈출. 쪽지 내용(`_noteTexts`, 읽는 순서대로), 쪽지 랜덤 배치 |
 | `RoomLightManager` | 조명 상태의 유일한 기준. 스위치(`SimpleSwitcher.OnSwitch`) → 상태 → `InteractableLight.SetLightState` |
-| `CreatureManager` | "그것"의 위치. 불이 꺼졌을 때만 `enabled`, 인접 사물함으로 이동, 어둠 제한 시간 초과 시 `OnDarkTimeout` |
+| `CreatureManager` | "그것"의 위치. 불이 꺼졌을 때만 `enabled`, 현재 위치를 뺀 닫힌 사물함 중 랜덤으로 이동(2026-12-07 인접 → 전체 랜덤, `Locker.Neighbors` 는 미사용 잔재), 어둠 제한 시간 초과 시 `OnDarkTimeout` |
 | `Locker` | 사물함 1개 (Door 오브젝트에 DynamicObject 와 같이 붙음). 열림 = 상호작용 순간, 닫힘 = `useEvent2`. 어두우면 `isInteractLocked`. `_noteSlot` |
 | `StoryNote` | 쪽지 1장. `IInteractStart` + `IInteractTitle`. 읽은 뒤 `MarkRead()` 로 꺼짐 |
 | `NoteView` | 쪽지 읽기 화면 (E 로 닫힘, 연 키를 뗀 뒤 다시 눌러야 닫힘) |
@@ -47,9 +47,10 @@
 ## 씬 구성 (MainScene)
 - `GAMEMANAGER`, `HEROPLAYER`: UHFPS `Tools/UHFPS/Setup/Add HEROPLAYER` 로 추가 후 언팩. 옵션 메뉴 Controls 는 쓰는 8줄만 켜 둠 (`…/Panel_Controls/Viewport/Content` 의 행 비활성화, 코드 수정 아님).
 - 일시정지 메뉴: Resume / Options / Quit 만 사용 (`SaveGame`, `LoadGame` 비활성화). 빌드 씬은 MainScene 하나뿐이라 UHFPS 저장·불러오기·메인메뉴는 쓰면 안 됨.
-- `Classroom`: 회색 박스 교실(8×10×3m), 책상, 천장 조명 2, 스위치, 칠판(`BlackboardLines`, `Tally`), 사물함 6개(`Locker_N0.prefab` 인스턴스, 인접 순서 N0-N1-N2(이름 N3)-E0-E1-E2), 출구 문 `ExitDoor`.
+- `Classroom`: 회색 박스 교실(8×10×3m), 책상, 천장 조명 2, 스위치, 칠판(`BlackboardLines`, `Tally`), 사물함 6개(`Locker_N0.prefab` 인스턴스, 문고리 앞 작은 불빛 `Door/HandleGlow` (Realtime, 범위 0.6, 세기는 사용자가 조정, 스위치 불빛과 같은 노란빛)이 프리팹에 있음. 문이 움직이니 Baked 를 쓰면 안 됨, 인접 순서 N0-N1-N2(이름 N3)-E0-E1-E2), 출구 문 `ExitDoor`.
 - 칠판 폰트(기획서 "글씨가 반전을 만든다"): `Start_A` Patrick Hand, `Start_B` Gochi Hand, `Death_0~3` Cabin Sketch Bold(같은 글씨). 쪽지 본문 Gochi Hand, 쪽지 Hint Patrick Hand, 엔딩은 NotoSerif-Thin. 폰트는 `_Enzeun/Fonts` (Google Fonts, OFL), TMP Dynamic.
 - 단서 소리: `_Enzeun/Audio/Clue/Clue_*.wav` 5개 (파이썬 합성, 모노). `DoorTry_01` 은 사물함 `lockedSound` 라 단서로 쓰면 헷갈림.
+- Static (2026-12-07): `Shell`·`Desks` 전체, 천장 조명 몸체, `LightSwitch` 판, `Blackboard`, `ExitDoor` 문틀, 사물함 `Body`(프리팹). 움직이거나 켜고 끄는 것(사물함·출구 `Door`, `Switch/LeverVisual`, 쪽지, `BlackboardLines`, `Tally`, 라이트)은 Static 아님. 라이트맵은 아직 구운 적 없음 → Baked 라이트(스위치 `Point Light`)는 지금 Realtime 으로 대체돼 그려지고, Generate Lighting 을 하면 그때부터 구운 결과로 바뀐다.
 - `RoomSystems`: 매니저들 + `ClueAudio` + `DarkWarning` + `RespawnPoint` + `KeyPieces`(이름만 남음, 안에 `Note_1~3`).
 - Overlay 캔버스 정렬: 게임 UI 0 < `NoteCanvas` 998 < `ScreenFaderCanvas` 999 < `JumpscareCanvas` 1000 < `EndingCanvas` 1001.
 

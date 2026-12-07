@@ -9,7 +9,8 @@ namespace Enzeun.Runtime
     /// <summary>
     /// "그것"의 위치와 이동을 관리합니다.
     /// 기획 원문 규칙:
-    /// - 불이 켜져 있으면 움직이지 않는다. 불이 꺼져 있으면 일정 간격으로 인접한 사물함으로 옮긴다.
+    /// - 불이 켜져 있으면 움직이지 않는다. 불이 꺼져 있으면 일정 간격으로 다른 사물함(전체 중 랜덤)으로 옮긴다.
+    ///   (1.0 은 인접 사물함으로만 이동했음. 2026-12-07 전체 랜덤으로 변경. Locker.Neighbors 는 지금 쓰지 않음)
     /// - 조각을 하나 집을 때마다 이동 간격이 짧아진다.
     /// - 어둠 속에 제한 시간보다 오래 있으면 "그것"이 나온다(사망).
     /// 구현: 불이 꺼져 있을 때만 enabled = true. 켜져 있을 땐 Update 비용이 0이고, "켜져 있으면 안 움직인다"가 구조로 보장된다.
@@ -101,7 +102,7 @@ namespace Enzeun.Runtime
             if (MoveTimer >= _data.GetMoveInterval(Stage))
             {
                 MoveTimer = 0f;
-                MoveToNeighbor();
+                MoveToRandomLocker();
             }
         }
         #endregion
@@ -116,22 +117,17 @@ namespace Enzeun.Runtime
         }
 
         /// <summary>
-        /// 인접한 닫힌 사물함 중 하나로 옮깁니다. 갈 곳이 없으면 그대로 있습니다.
+        /// 현재 사물함을 뺀 나머지 닫힌 사물함 중 하나로 옮깁니다. 갈 곳이 없으면 그대로 있습니다.
         /// </summary>
-        private void MoveToNeighbor()
+        private void MoveToRandomLocker()
         {
-            if (CurrentLocker == null)
-            {
-                return;
-            }
-
             _candidates.Clear();
 
-            foreach (Locker neighbor in CurrentLocker.Neighbors)
+            foreach (Locker locker in _lockers)
             {
-                if (neighbor != null && neighbor.State == LockerState.Normal)
+                if (locker != null && locker != CurrentLocker && locker.State == LockerState.Normal)
                 {
-                    _candidates.Add(neighbor);
+                    _candidates.Add(locker);
                 }
             }
 
@@ -169,7 +165,7 @@ namespace Enzeun.Runtime
         [Button("테스트: 지금 이동"), BoxGroup("테스트")]
         private void DebugMoveNow()
         {
-            MoveToNeighbor();
+            MoveToRandomLocker();
         }
         #endregion
 
