@@ -90,7 +90,8 @@
 - 사용자가 Play 로 확인: 단서 소리 재생, 노이즈 감소, 칠판·쪽지 폰트 가독성, 어둠 경고 연출 세기.
 - 사용자가 Play 로 확인: 타이틀 화면.
 - 컴파일·씬 연결만 확인: 재시작 전 1초 암전, GameQuit. Windows 빌드 성공(295MB, zip 약 97MB)했지만 **exe 로 플레이는 아직 안 해 봄**, 손 아이템 삭제 후 Play 도 미확인.
-- itch.io 페이지 초안 저장됨 (`enzeun.itch.io/class-2-3`, Draft). 빌드 zip 업로드와 Public 전환이 남음.
+- itch.io 페이지 초안 저장됨 (`enzeun.itch.io/class-2-3`, Draft, 배너·어두운 테마·설명 완료). 빌드 zip 업로드와 Public 전환이 남음.
+- exe 아이콘 `_Enzeun/Art/Icon/Icon_Class23.png` (UHFPS 아이콘 대체). 스플래시는 ENTEE Studio 로고(`_Enzeun/Art/Logo/ENTEE_Logo.png`, 원본 `D:\GIT\claude-config\brand\`) 2.5초, Unity 로고 끔. 둘 다 exe 에서 아직 미확인.
 - 소리 위치가 흐린 원인: Unity 기본 3D 는 좌우 패닝만(앞뒤 구분 없음), `ClueAudio` Linear 1~14m 로 거리 차이 작음.
 
 ## 남은 일 (우선순위 순)
