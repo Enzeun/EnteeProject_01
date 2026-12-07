@@ -31,6 +31,7 @@
 | `JumpscareView` / `ScreenFader` / `EndingView` | 점프스케어 이미지, 재시작 암전, 엔딩(암전 → 빨간 "Now it's your turn to hide." → 제목·크레딧 → 종료) |
 | `DarkWarningView` | 어둠 제한 5초 전부터 화면 가장자리 빨강이 조여 들며 맥동. `RetroDither` 셰이더 전역 값 `_EnteeWarnAmount/_EnteeWarnColor` 를 움직임 (Volume Vignette 는 곱하기라 어둠에서 안 보여서 폐기). `RoomSystems/DarkWarning` |
 | `GameQuit` | 일시정지 메뉴 Quit 버튼 → `Application.Quit` (UHFPS 원본은 MainMenu 씬을 불러와 멈춤) |
+| `TitleView` | 타이틀 화면 (`TitleCanvas`, 정렬 997). 별도 씬 없이 MainScene 위 Overlay. Start Game / Options / Quit + 헤드폰 안내. `PlayerPresenceManager.PlayerUnlockType = Manually` 로 두고 Start 에서 `UnlockPlayer()`. Options 는 일시정지 메뉴 Options 버튼을 눌러 재사용, Back 에서 타이틀 복귀 |
 | `ClassroomDoorUnlock` | 출구 문 `IDynamicUnlock`. `NoteCount >= 3` 이면 열림 |
 | `CreatureData` (SO) | 단계별 이동 간격, 어둠 제한 시간, 소리 간격 |
 
@@ -57,10 +58,16 @@
 - `RetroDither.shader` (풀스크린 패스, AfterRenderingPostProcessing): 정수 픽셀 크기(기본 3) 픽셀화 + 색 단계(32) + Bayer 디더(0.35). 수치는 `Mat_RetroDither`. 렌더 배율 1. 씬에 어두운 지수 안개. 후처리 뒤에 픽셀화하므로 필름 그레인이 큰 얼룩이 됨 → 그레인 0.05.
 - `GAMEMANAGER/VolumeProfiles/GlobalVolume` 은 UHFPS `GlobalProfile` 복제본 `_Enzeun/Rendering/Entee GlobalProfile.asset` 사용.
 - 불 끈 교실 주변광 ≈ 0.02 (거의 검정). 곱하기 방식 후처리(Vignette, Color Filter)는 어둠에서 보이지 않는다.
+- URP 전역 설정은 `_Enzeun/Rendering/Entee URP GlobalSettings.asset` (Graphics 설정에 연결). UHFPS 원본은 `m_AssetVersion: 10` 인데 URP 17.3 은 9 까지만 알아서 빌드가 막혔다 → 복제본은 9 로 낮춤.
+
+## 빌드 용량 (685MB → 295MB, zip 약 97MB)
+- `Resources` 폴더 안 파일은 안 써도 전부 빌드에 들어간다. UHFPS 설치용 원본 프리팹(`Resources/Setup`)이 아이템·좀비를 통째로 끌고 들어왔음.
+- `HEROPLAYER/.../HandsHolder` 의 손 아이템 10개와 `JumpscareHolder/Zombie` 삭제, `PlayerItemsManager.PlayerItems`·`JumpscareDirect.JumpscareDirectModels` 비움 (인벤토리 없음, UHFPS JumpscareTrigger 0개).
 
 ## UHFPS 를 직접 고친 곳 (`[ENZEUN` 주석으로 표시, UHFPS 업데이트 시 다시 적용)
 1. `Core/Game/GameManager.cs`: `InventoryEnabled` 필드 + `OnInventory` 첫 줄 가드.
 2. `Interact/VHS/VCRPlayer.cs`: 인코딩 깨진 심볼 4개를 `\u` 이스케이프로 복구.
+3. `Content/Resources/Setup`, `Content/Resources/VHS` → `Content/_ENZEUN_NotInBuild/` 로 이동(GUID 유지, 빌드 제외). 그래서 `Tools/UHFPS/Setup/Add HEROPLAYER` 메뉴는 동작하지 않는다(필요하면 Setup 폴더를 Resources 로 되돌릴 것). UHFPS 폴더는 git 에 없으므로 재설치하면 이 이동도 다시 해야 한다.
 
 ## UHFPS 사용 시 함정 (코드로 확인한 것)
 - `FreezePlayer` 는 bool 덮어쓰기(참조 카운트 없음). examine·인벤토리·일시정지가 각자 무조건 푼다 → 반드시 `InputLockManager` 경유.
@@ -81,7 +88,9 @@
 
 ## 현재 상태 (2026-12-07, 출시 준비 중)
 - 사용자가 Play 로 확인: 단서 소리 재생, 노이즈 감소, 칠판·쪽지 폰트 가독성, 어둠 경고 연출 세기.
-- 컴파일·씬 연결만 확인: 재시작 전 1초 암전, GameQuit. **빌드(exe)는 아직 안 돌려 봄.**
+- 사용자가 Play 로 확인: 타이틀 화면.
+- 컴파일·씬 연결만 확인: 재시작 전 1초 암전, GameQuit. Windows 빌드 성공(295MB, zip 약 97MB)했지만 **exe 로 플레이는 아직 안 해 봄**, 손 아이템 삭제 후 Play 도 미확인.
+- itch.io 페이지 초안 저장됨 (`enzeun.itch.io/class-2-3`, Draft). 빌드 zip 업로드와 Public 전환이 남음.
 - 소리 위치가 흐린 원인: Unity 기본 3D 는 좌우 패닝만(앞뒤 구분 없음), `ClueAudio` Linear 1~14m 로 거리 차이 작음.
 
 ## 남은 일 (우선순위 순)
