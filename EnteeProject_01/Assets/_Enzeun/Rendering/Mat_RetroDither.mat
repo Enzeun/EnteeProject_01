@@ -25,8 +25,8 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _ColorSteps: 20
-    - _DitherStrength: 0.7
+    - _ColorSteps: 32
+    - _DitherStrength: 0.35
     - _PixelSize: 3
     - _Saturation: 0.85
     - _VerticalResolution: 360

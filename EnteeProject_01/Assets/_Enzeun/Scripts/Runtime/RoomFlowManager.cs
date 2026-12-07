@@ -62,6 +62,10 @@ namespace Enzeun.Runtime
         [Tooltip("UHFPS LookController 기준. x = 좌우 회전(yaw), y = 위아래(pitch).")]
         private Vector2 _respawnLook;
 
+        [SerializeField, LabelText("재시작 전 암전 유지 (초)"), BoxGroup("설정"), MinValue(0f)]
+        [Tooltip("점프스케어가 끝나고 방이 리셋된 뒤, 검은 화면을 이만큼 더 유지하고 밝아집니다.")]
+        private float _restartBlackHold = 1f;
+
         [SerializeField, LabelText("쪽지 내용 (읽는 순서대로)"), BoxGroup("이야기"), TextArea(4, 10)]
         [Tooltip("첫 번째로 읽은 쪽지에 0번, 두 번째에 1번... 줍는 쪽지와 상관없이 이야기 순서가 지켜진다.")]
         private string[] _noteTexts;
@@ -256,6 +260,12 @@ namespace Enzeun.Runtime
                 await PlayJumpscareAsync(token);
                 IncreaseDeathCount();
                 await ResetRoomAsync(true, token);
+
+                // 죽음의 여운: 검은 화면을 잠시 유지한 뒤 밝힙니다.
+                if (_restartBlackHold > 0f)
+                {
+                    await UniTask.Delay(TimeSpan.FromSeconds(_restartBlackHold), cancellationToken: token);
+                }
 
                 // 검은 화면이 걷히면 새 줄이 생긴 칠판이 보입니다.
                 await _screenFader.FadeInAsync(token);

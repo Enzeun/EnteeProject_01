@@ -55,7 +55,7 @@ namespace Enzeun.Runtime
         private Color _lineColor = new Color(0.75f, 0.05f, 0.05f);
 
         [SerializeField, LabelText("제목"), BoxGroup("문구")]
-        private string _title = "EnteeProject_01";
+        private string _title = "Class 2-3";
 
         [SerializeField, LabelText("크레딧"), BoxGroup("문구")]
         private string _credit = "A game by ENZEUN";

@@ -146,7 +146,7 @@ Transform:
   m_GameObject: {fileID: 41720098}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1.42}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 0.9539999}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -450,7 +450,7 @@ Transform:
   m_GameObject: {fileID: 59030427}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 0.534}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -540,7 +540,7 @@ Transform:
   m_GameObject: {fileID: 78400179}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1.37}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 0.9039999}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -751,8 +751,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Something is in this room.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
-  m_sharedMaterial: {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 42a1cb37e03378a4f857e943eb3f3ac8, type: 2}
+  m_sharedMaterial: {fileID: 3783085704044808110, guid: 42a1cb37e03378a4f857e943eb3f3ac8, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -849,7 +849,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  - {fileID: 3783085704044808110, guid: 42a1cb37e03378a4f857e943eb3f3ac8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1352,6 +1352,57 @@ MonoBehaviour:
   _flow: {fileID: 1896334201}
   _title: Note
   _actionName: Read
+--- !u!1 &204817668
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 204817669}
+  - component: {fileID: 204817670}
+  m_Layer: 0
+  m_Name: DarkWarning
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &204817669
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 204817668}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1896334205}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &204817670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 204817668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a07dfaa40e913164ab335a47e7ee492e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.DarkWarningView
+  _creature: {fileID: 1896334202}
+  _data: {fileID: 11400000, guid: 33d76c199c5362e4aac1562f09234eca, type: 2}
+  _color: {r: 0.5660378, g: 0.050729785, b: 0.050729785, a: 1}
+  _warningSeconds: 5
+  _maxAmount: 1
+  _pulseDepth: 0.35
+  _pulseRate: {x: 1.2, y: 3}
 --- !u!1 &252802980
 GameObject:
   m_ObjectHideFlags: 0
@@ -1506,7 +1557,7 @@ Transform:
   m_GameObject: {fileID: 302318977}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1.1}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 0.634}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1596,7 +1647,7 @@ Transform:
   m_GameObject: {fileID: 306781841}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1.2}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 0.7340001}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2247,14 +2298,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Don't stop counting\u2014"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
-  m_sharedMaterial: {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f76e86b4bc5f6994f97434a039bff74d, type: 2}
+  m_sharedMaterial: {fileID: 5623733277303776065, guid: f76e86b4bc5f6994f97434a039bff74d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292930539
   m_fontColor: {r: 0.92, g: 0.92, b: 0.88, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2267,7 +2318,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2345,7 +2396,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  - {fileID: 5623733277303776065, guid: f76e86b4bc5f6994f97434a039bff74d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2428,14 +2479,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: You can only hear it in the dark...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
-  m_sharedMaterial: {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f49f87bbb0381194bb915ac4394f257e, type: 2}
+  m_sharedMaterial: {fileID: -7400755237649980113, guid: f49f87bbb0381194bb915ac4394f257e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292930539
   m_fontColor: {r: 0.92, g: 0.92, b: 0.88, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2448,7 +2499,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2526,7 +2577,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  - {fileID: -7400755237649980113, guid: f49f87bbb0381194bb915ac4394f257e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3626,7 +3677,7 @@ Transform:
   m_GameObject: {fileID: 795846208}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1.52}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 1.054}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4362,7 +4413,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 735533750fd401a4da5a0290ca37615a, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.4
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -5273,7 +5324,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: EnteeProject_01
+  m_text: Class 2-3
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
   m_sharedMaterial: {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
@@ -5990,7 +6041,7 @@ Transform:
   m_GameObject: {fileID: 1453568448}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1.3199999}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 0.854}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6080,7 +6131,7 @@ Transform:
   m_GameObject: {fileID: 1467120526}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1.47}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 1.0040001}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6314,14 +6365,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: Don't stay in the dark too long.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
-  m_sharedMaterial: {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 42a1cb37e03378a4f857e943eb3f3ac8, type: 2}
+  m_sharedMaterial: {fileID: 3783085704044808110, guid: 42a1cb37e03378a4f857e943eb3f3ac8, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292930539
   m_fontColor: {r: 0.92, g: 0.92, b: 0.88, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6334,7 +6385,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -6412,7 +6463,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  - {fileID: 3783085704044808110, guid: 42a1cb37e03378a4f857e943eb3f3ac8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6463,7 +6514,7 @@ Transform:
   m_GameObject: {fileID: 1499700144}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1.05}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 0.58399993}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6643,7 +6694,7 @@ MonoBehaviour:
   _lineClip: {fileID: 8300000, guid: 909751d121b567040b68cdd4e71de1ae, type: 3}
   _line: Now it's your turn to hide.
   _lineColor: {r: 0.75, g: 0.05, b: 0.05, a: 1}
-  _title: EnteeProject_01
+  _title: Class 2-3
   _credit: A game by ENZEUN
   _delayBeforeCut: 0.6
   _delayBeforeLine: 1.2
@@ -6875,8 +6926,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: It doesn't move while the lights are on.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
-  m_sharedMaterial: {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6984b6d3c3851a64ba36d06165d0e96a, type: 2}
+  m_sharedMaterial: {fileID: 6806442310372356722, guid: 6984b6d3c3851a64ba36d06165d0e96a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6973,7 +7024,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  - {fileID: 6806442310372356722, guid: 6984b6d3c3851a64ba36d06165d0e96a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7297,8 +7348,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: '[E] Close'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
-  m_sharedMaterial: {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 42a1cb37e03378a4f857e943eb3f3ac8, type: 2}
+  m_sharedMaterial: {fileID: 3783085704044808110, guid: 42a1cb37e03378a4f857e943eb3f3ac8, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7653,14 +7704,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
-  m_sharedMaterial: {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6984b6d3c3851a64ba36d06165d0e96a, type: 2}
+  m_sharedMaterial: {fileID: 6806442310372356722, guid: 6984b6d3c3851a64ba36d06165d0e96a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280230182
   m_fontColor: {r: 0.15, g: 0.13, b: 0.12, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -7819,10 +7870,11 @@ MonoBehaviour:
   _data: {fileID: 11400000, guid: 33d76c199c5362e4aac1562f09234eca, type: 2}
   _audioSource: {fileID: 378391839}
   _clips:
-  - {fileID: 8300000, guid: d1a815b25b70cea49b94722c80072a4d, type: 3}
-  - {fileID: 8300000, guid: 5bdedab67b6c6454ab3a251baf50a15e, type: 3}
-  - {fileID: 8300000, guid: 91d6f887a7ff8a242ae759c90101ca31, type: 3}
-  - {fileID: 8300000, guid: a59ca8b03ffd16b488cbff435884dc08, type: 3}
+  - {fileID: 8300000, guid: 49959498fe654dcf9e50283d5111f51a, type: 3}
+  - {fileID: 8300000, guid: 55d327607b9d4ff3b930b955d85fe2de, type: 3}
+  - {fileID: 8300000, guid: a0c1ee5782de477380c6f2f4d8d2b9f4, type: 3}
+  - {fileID: 8300000, guid: 33ba56fa464649f09e6a42337d81d590, type: 3}
+  - {fileID: 8300000, guid: 3ac88cee1c024688a2f1d9756d52e5a3, type: 3}
 --- !u!114 &1896334201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7855,6 +7907,7 @@ MonoBehaviour:
   _screenFader: {fileID: 1386567258}
   _respawnPoint: {fileID: 1879354338}
   _respawnLook: {x: -90, y: 0}
+  _restartBlackHold: 1
   _noteTexts:
   - "HIDE AND SEEK RULES\n\n1. The seeker counts to 100.\n    No peeking!\n\n2. Don't
     turn off the lights.\n    I'm scared of the dark.\n\n3. Don't go home until you\n   
@@ -7953,6 +8006,7 @@ Transform:
   - {fileID: 378391840}
   - {fileID: 1879354338}
   - {fileID: 598476956}
+  - {fileID: 204817669}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1904104291
@@ -8221,7 +8275,7 @@ Transform:
   m_GameObject: {fileID: 1956257907}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.945, y: 1.05, z: 1.15}
+  m_LocalPosition: {x: -3.945, y: 1.498, z: 0.68399996}
   m_LocalScale: {x: 0.005, y: 0.14, z: 0.012}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8339,7 +8393,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.7
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -8801,14 +8855,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: Never open the one that breathes.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
-  m_sharedMaterial: {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f76e86b4bc5f6994f97434a039bff74d, type: 2}
+  m_sharedMaterial: {fileID: 5623733277303776065, guid: f76e86b4bc5f6994f97434a039bff74d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292930539
   m_fontColor: {r: 0.92, g: 0.92, b: 0.88, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -8821,7 +8875,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -8899,7 +8953,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5778986305574345032, guid: 308e37db00d603e4caee79f2f02aad57, type: 2}
+  - {fileID: 5623733277303776065, guid: f76e86b4bc5f6994f97434a039bff74d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -40004,7 +40058,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &2868967298039176949
 GameObject:
   m_ObjectHideFlags: 0
@@ -40978,6 +41032,7 @@ GameObject:
   - component: {fileID: 1737256182287288166}
   - component: {fileID: 7385931129921252347}
   - component: {fileID: 6397426573177640106}
+  - component: {fileID: 7385931129921252348}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -77359,7 +77414,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &6569998776575671682
 GameObject:
   m_ObjectHideFlags: 0
@@ -85259,9 +85314,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8676473468985122719}
-        m_TargetAssemblyTypeName: UHFPS.Runtime.GameManager, Assembly-CSharp
-        m_MethodName: MainMenu
+      - m_Target: {fileID: 7385931129921252348}
+        m_TargetAssemblyTypeName: Enzeun.Runtime.GameQuit, Assembly-CSharp
+        m_MethodName: Quit
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -85271,6 +85326,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &7385931129921252348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2951538110795632460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77d874376de08364faabedee518d3ec1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enzeun.Runtime.GameQuit
 --- !u!4 &7386437223894032042
 Transform:
   m_ObjectHideFlags: 0
@@ -98942,7 +99009,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: b6fdfcfbb4c43db47952215605b81fca, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 0fa46264a7af0814ea9eb7696673c215, type: 2}
 --- !u!1 &8780566360756377128
 GameObject:
   m_ObjectHideFlags: 0

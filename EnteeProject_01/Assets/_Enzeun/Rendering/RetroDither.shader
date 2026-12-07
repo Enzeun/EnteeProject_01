@@ -36,6 +36,11 @@ Shader "Enzeun/RetroDither"
             float _DitherStrength;
             float _Saturation;
 
+            // 어둠 경고(DarkWarningView)가 Shader.SetGlobal 로 넣는 전역 값. Properties 에 없으므로 기본 0 = 효과 없음.
+            // 곱하기(Volume Vignette)는 검은 화면에서 보이지 않아서, 가장자리 빨강을 "더한다".
+            float _EnteeWarnAmount;
+            float4 _EnteeWarnColor;
+
             // 4x4 Bayer 행렬 (0~15)
             static const float BAYER4[16] =
             {
@@ -59,6 +64,18 @@ Shader "Enzeun/RetroDither"
                 // 채도를 살짝 낮춰 바랜 느낌
                 half luma = dot(color.rgb, half3(0.299, 0.587, 0.114));
                 half3 rgb = lerp(luma.xxx, color.rgb, _Saturation);
+
+                // 어둠 경고: 세기가 오를수록 빨강이 화면 바깥에서 안쪽으로 들어온다. 픽셀화된 uv 를 써서 칸 단위로 번진다.
+                // r = 0(가운데) ~ 1(모서리). 세기 0 이면 시작 반경이 1 이라 어디에도 더해지지 않는다.
+                if (_EnteeWarnAmount > 0.0)
+                {
+                    float aspect = _ScreenParams.x / _ScreenParams.y;
+                    float2 centered = (uv - 0.5) * float2(aspect, 1.0);
+                    float r = length(centered) / length(float2(aspect, 1.0) * 0.5);
+                    float start = lerp(1.0, 0.2, _EnteeWarnAmount);
+                    float mask = smoothstep(start, start + 0.45, r);
+                    rgb += _EnteeWarnColor.rgb * mask * _EnteeWarnAmount;
+                }
 
                 // 가상 픽셀 한 칸에 디더 한 칸
                 uint2 pixel = (uint2)block;
