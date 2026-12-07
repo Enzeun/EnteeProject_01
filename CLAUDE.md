@@ -50,7 +50,7 @@
 - `Classroom`: 회색 박스 교실(8×10×3m), 책상, 천장 조명 2, 스위치, 칠판(`BlackboardLines`, `Tally`), 사물함 6개(`Locker_N0.prefab` 인스턴스, 문고리 앞 작은 불빛 `Door/HandleGlow` (Realtime, 범위 0.6, 세기는 사용자가 조정, 스위치 불빛과 같은 노란빛)이 프리팹에 있음. 문이 움직이니 Baked 를 쓰면 안 됨, 인접 순서 N0-N1-N2(이름 N3)-E0-E1-E2), 출구 문 `ExitDoor`.
 - 칠판 폰트(기획서 "글씨가 반전을 만든다"): `Start_A` Patrick Hand, `Start_B` Gochi Hand, `Death_0~3` Cabin Sketch Bold(같은 글씨). 쪽지 본문 Gochi Hand, 쪽지 Hint Patrick Hand, 엔딩은 NotoSerif-Thin. 폰트는 `_Enzeun/Fonts` (Google Fonts, OFL), TMP Dynamic.
 - 단서 소리: `_Enzeun/Audio/Clue/Clue_*.wav` 5개 (파이썬 합성, 모노). `DoorTry_01` 은 사물함 `lockedSound` 라 단서로 쓰면 헷갈림.
-- Static (2026-12-07): `Shell`·`Desks` 전체, 천장 조명 몸체, `LightSwitch` 판, `Blackboard`, `ExitDoor` 문틀, 사물함 `Body`(프리팹). 움직이거나 켜고 끄는 것(사물함·출구 `Door`, `Switch/LeverVisual`, 쪽지, `BlackboardLines`, `Tally`, 라이트)은 Static 아님. 라이트맵은 아직 구운 적 없음 → Baked 라이트(스위치 `Point Light`)는 지금 Realtime 으로 대체돼 그려지고, Generate Lighting 을 하면 그때부터 구운 결과로 바뀐다.
+- Static (2026-12-07): `Shell`·`Desks` 전체, 천장 조명 몸체, `LightSwitch` 판, `Blackboard`, `ExitDoor` 문틀, 사물함 `Body`(프리팹). 움직이거나 켜고 끄는 것(사물함·출구 `Door`, `Switch/LeverVisual`, 쪽지, `BlackboardLines`, `Tally`, 라이트)은 Static 아님. 사용자가 라이트맵을 구움(`Scenes/MainScene/Lightmap-0~2`, 약 15MB). Baked 라이트(스위치 `Point Light`)는 구운 결과로 그려진다. Static 이나 Baked 라이트를 바꾸면 다시 구워야 함.
 - `RoomSystems`: 매니저들 + `ClueAudio` + `DarkWarning` + `RespawnPoint` + `KeyPieces`(이름만 남음, 안에 `Note_1~3`).
 - Overlay 캔버스 정렬: 게임 UI 0 < `NoteCanvas` 998 < `ScreenFaderCanvas` 999 < `JumpscareCanvas` 1000 < `EndingCanvas` 1001.
 
@@ -92,7 +92,7 @@
 - 사용자가 Play 로 확인: 타이틀 화면.
 - 컴파일·씬 연결만 확인: 재시작 전 1초 암전, GameQuit. Windows 빌드 성공(295MB, zip 약 97MB)했지만 **exe 로 플레이는 아직 안 해 봄**, 손 아이템 삭제 후 Play 도 미확인.
 - itch.io 페이지 초안 저장됨 (`enzeun.itch.io/class-2-3`, Draft, 배너·어두운 테마·설명 완료). 빌드 zip 업로드와 Public 전환이 남음.
-- exe 아이콘 `_Enzeun/Art/Icon/Icon_Class23.png` (UHFPS 아이콘 대체). 스플래시는 ENTEE Studio 로고(`_Enzeun/Art/Logo/ENTEE_Logo.png`, 원본 `D:\GIT\claude-config\brand\`) 2.5초, Unity 로고 끔. 둘 다 exe 에서 아직 미확인.
+- exe 아이콘 `_Enzeun/Art/Icon/Icon_Class23.png` (UHFPS 아이콘 대체). 스플래시는 사용자가 꺼 둠(`Show Splash Screen` 끔, 로고 목록 비움. 다시 쓰려면 `_Enzeun/Art/Logo/ENTEE_Logo.png` 2.5초, 원본 `D:\GIT\claude-config\brand\`). 아이콘은 exe 에서 아직 미확인.
 - 소리 위치가 흐린 원인: Unity 기본 3D 는 좌우 패닝만(앞뒤 구분 없음), `ClueAudio` Linear 1~14m 로 거리 차이 작음.
 
 ## 남은 일 (우선순위 순)
